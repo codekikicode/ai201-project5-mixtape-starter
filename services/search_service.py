@@ -29,11 +29,12 @@ def search_songs(query: str) -> list[dict]:
             db.or_(
                 Song.title.ilike(f"%{query}%"),
                 Song.artist.ilike(f"%{query}%"),
-            )
         )
+    )
+        .distinct()  # <-- FIX: prevents duplicate rows from JOIN expansion
+
         .all()
     )
-
     return [song.to_dict() for song in results]
 
 
